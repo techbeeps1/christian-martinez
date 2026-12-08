@@ -20,7 +20,7 @@ const personalCoverages = [
 const businessCoverages = [
   { name: "Commercial Auto", icon: "/auto-icon.svg" },
   { name: "Business Property", icon: "/house.svg" },
-  { name: "General Liability", icon: "/checkmark.svg" },
+  { name: "General Liability", icon: "/checkmark-white.svg" },
   { name: "Workers' Comp", icon: "/heart.svg" },
   { name: "Commercial", icon: "/condo-icon.svg" },
   { name: "Trailer & Fleet", icon: "/trailer.svg" },

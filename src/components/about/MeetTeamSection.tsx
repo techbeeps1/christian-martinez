@@ -32,21 +32,6 @@ const teamMembers = [
       fax: "650.298.8698",
     },
   },
-  {
-    id: "diana",
-    name: "Diana Morales Quiroz",
-    role: "Insurance Producer",
-    image: "",
-    isAvatar: true,
-    back: {
-      specialties: "Home, Auto, Life, and Business",
-      credentials: "CA Producer Lic. 4276706",
-      email: "diana.cmairena@farmersagency.com",
-      office: "1302 Lincoln Ave Ste. 206, San Jose, CA 95125",
-      phone: "650.298.8393",
-      fax: "650.298.8698",
-    },
-  },
 ];
 
 function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
@@ -54,7 +39,7 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
 
   return (
     <div
-      className="group [perspective:1200px] [-webkit-perspective:1200px] w-full h-[313px] sm:h-[420px] md:h-[452px] cursor-pointer outline-none select-none"
+      className="group [perspective:1200px] [-webkit-perspective:1200px] w-full h-[313px] sm:h-[420px] md:h-[452px] outline-none select-none"
       onClick={() => setFlipped((prev) => !prev)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -67,15 +52,13 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
       aria-label={`${member.name} details card. Hover or click to flip.`}
     >
       <div
-        className={`relative w-full h-full transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [transform-style:preserve-3d] [-webkit-transform-style:preserve-3d] will-change-transform group-hover:[transform:rotateY(180deg)] ${
-          flipped ? "[transform:rotateY(180deg)]" : ""
-        }`}
+        className={`relative w-full h-full transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [transform-style:preserve-3d] [-webkit-transform-style:preserve-3d] will-change-transform group-hover:[transform:rotateY(180deg)] ${flipped ? "[transform:rotateY(180deg)]" : ""
+          }`}
       >
         {/* FRONT SIDE */}
         <div
-          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(0deg)_translateZ(1px)] pointer-events-auto group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between relative shadow-sm ${
-            flipped ? "pointer-events-none" : ""
-          }`}
+          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(0deg)_translateZ(1px)] pointer-events-auto group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between relative shadow-sm ${flipped ? "pointer-events-none" : ""
+            }`}
         >
           {/* Faint Logo Watermark in Bottom-Right */}
           <div className="absolute right-[26px] bottom-[20px] w-[190px] h-[190px] sm:w-[275px] sm:h-[275px] overflow-hidden pointer-events-none">
@@ -130,9 +113,8 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
 
         {/* BACK SIDE */}
         <div
-          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(180deg)_translateZ(1px)] pointer-events-none group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${
-            flipped ? "pointer-events-auto" : ""
-          }`}
+          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(180deg)_translateZ(1px)] pointer-events-none group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${flipped ? "pointer-events-auto" : ""
+            }`}
         >
           <div>
             {/* Specialties Heading */}
@@ -191,7 +173,7 @@ export function MeetTeamSection() {
     <section className="py-[60px] sm:py-[150px]">
       <Container>
         {/* Section Heading & Subtitle */}
-        <div className="max-w-[624px]">
+        <div className="max-w-[624px] mx-auto text-center">
           <h2 className="font-heading md:text-[45px] text-[32px] text-primary mb-[30px]">
             Meet the Team
           </h2>
@@ -203,8 +185,8 @@ export function MeetTeamSection() {
           </p>
         </div>
 
-        {/* 2 Team Cards Grid with 3D Flip Effect: 1 card per row on tablet and mobile (<1024px), 2 cards per row on lg (>=1024px) */}
-        <div className="mt-[36px] sm:mt-[70px] grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        {/* Team Card Centered Container */}
+        <div className="mt-[36px] sm:mt-[70px] w-full lg:max-w-[604px] mx-auto">
           {teamMembers.map((member) => (
             <TeamCard key={member.id} member={member} />
           ))}
