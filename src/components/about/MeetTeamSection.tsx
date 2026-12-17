@@ -7,16 +7,33 @@ import { FiArrowRight } from "react-icons/fi";
 import { IoLogoFacebook } from "react-icons/io";
 import { FaSquareInstagram } from "react-icons/fa6";
 import { AiFillTikTok } from "react-icons/ai";
-
-
-
-
 import { CiUser } from "react-icons/ci";
 import Link from "next/link";
 
+interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  image: string;
+  isAvatar: boolean;
+  back:
+    | {
+        kind: "contact";
+        specialties: string;
+        credentials: string;
+        email: string;
+        office: string;
+        phone: string;
+        fax: string;
+      }
+    | {
+        kind: "bio";
+        paragraphs: string[];
+        funFact: string;
+      };
+}
 
-
-const teamMembers = [
+const teamMembers: TeamMember[] = [
   {
     id: "christian",
     name: "Christian Martinez Mairena",
@@ -24,6 +41,7 @@ const teamMembers = [
     image: "/team-img.png",
     isAvatar: false,
     back: {
+      kind: "contact",
       specialties: "Home, Auto, Life, and Business",
       credentials: "MBA | CA Producer Lic. #0H44542",
       email: "cmairena@farmersagent.com",
@@ -32,14 +50,62 @@ const teamMembers = [
       fax: "650.298.8698",
     },
   },
+  {
+    id: "sundus",
+    name: "Sundus Khalid",
+    role: "Team Member",
+    image: "/sundus-khalid.jpg",
+    isAvatar: false,
+    back: {
+      kind: "bio",
+      paragraphs: [
+        "Sun has been with the agency for three years, starting as a Customer Service Representative before moving into personal lines sales. Today, Sun manages the agency's leads and handles commercial servicing and outside and federal carrier policies, including the California FAIR Plan, California Earthquake Authority, flood, and Bamboo. Before joining the team, Sun worked in customer service, claims, and SEO, including as a CSR and trainer for Farmers agents across California.",
+        "Sun holds a Bachelor's in Bioinformatics and is completing a Master's in Molecular Biology. Based in Istanbul, Türkiye, Sun enjoys reading, historic sites, museums, time by the sea, and long walks with good coffee and loud music.",
+      ],
+      funFact:
+        '"I can turn almost anything into a research project, even choosing a restaurant!"',
+    },
+  },
+  {
+    id: "shalom",
+    name: "Shalom Basharat",
+    role: "Team Member",
+    image: "/shalom-basharat.jpg",
+    isAvatar: false,
+    back: {
+      kind: "bio",
+      paragraphs: [
+        "Before joining the agency, Shalom worked in sales and customer service across a wide range of industries, including mortgage lending, fleet technology, professional haircare, and online wine retail. Working with customers in such different fields gave Shalom a strong foundation in listening, explaining options clearly, and following through, which Shalom now brings to the agency's clients every day.",
+        'Shalom holds an ACCA Diploma in Foundations in Accountancy and is based in Rawalpindi, Pakistan. Outside work, Shalom enjoys going to the gym (though "my belly still hasn\'t gotten the memo") and watching anime.',
+      ],
+      funFact:
+        '"I recently passed my German A1 exam and I\'m now studying for A2!"',
+    },
+  },
+  {
+    id: "nahin",
+    name: "Nahin Muhammad",
+    role: "Team Member",
+    image: "/nahinn-muhammad.jpg",
+    isAvatar: false,
+    back: {
+      kind: "bio",
+      paragraphs: [
+        "Before joining the agency, Nahin spent three years at a customer support company serving the Papa John's pizza chain in the U.S., working up from CSR to supervisor. Nahin then joined EzyTeams, where Nahin first worked with Christian. That experience on both the front line and in leadership carries into the way Nahin supports the agency's clients today.",
+        "Nahin holds a Bachelor's in Business and is based in Islamabad, Pakistan. Outside work, Nahin follows padel, football, cricket, F1, and chess, and enjoys watching documentaries (with a little doom scrolling on the side).",
+      ],
+      funFact:
+        '"I genuinely believe I can talk my way out of almost anything."',
+    },
+  },
 ];
 
-function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
+function TeamCard({ member }: { member: TeamMember }) {
   const [flipped, setFlipped] = useState(false);
 
   return (
     <div
-      className="group [perspective:1200px] [-webkit-perspective:1200px] w-full h-[313px] sm:h-[420px] md:h-[452px] outline-none select-none"
+      className="group [perspective:1200px] [-webkit-perspective:1200px] w-full h-[313px] sm:h-[420px] md:h-[452px] outline-none select-none cursor-pointer"
       onClick={() => setFlipped((prev) => !prev)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -52,13 +118,15 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
       aria-label={`${member.name} details card. Hover or click to flip.`}
     >
       <div
-        className={`relative w-full h-full transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [transform-style:preserve-3d] [-webkit-transform-style:preserve-3d] will-change-transform group-hover:[transform:rotateY(180deg)] ${flipped ? "[transform:rotateY(180deg)]" : ""
-          }`}
+        className={`relative w-full h-full transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [transform-style:preserve-3d] [-webkit-transform-style:preserve-3d] will-change-transform group-hover:[transform:rotateY(180deg)] ${
+          flipped ? "[transform:rotateY(180deg)]" : ""
+        }`}
       >
         {/* FRONT SIDE */}
         <div
-          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(0deg)_translateZ(1px)] pointer-events-auto group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between relative shadow-sm ${flipped ? "pointer-events-none" : ""
-            }`}
+          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(0deg)_translateZ(1px)] pointer-events-auto group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between relative shadow-sm ${
+            flipped ? "pointer-events-none" : ""
+          }`}
         >
           {/* Faint Logo Watermark in Bottom-Right */}
           <div className="absolute right-[26px] bottom-[20px] w-[190px] h-[190px] sm:w-[275px] sm:h-[275px] overflow-hidden pointer-events-none">
@@ -84,7 +152,7 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
                   alt={member.name}
                   width={200}
                   height={200}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             )}
@@ -113,55 +181,75 @@ function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
 
         {/* BACK SIDE */}
         <div
-          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(180deg)_translateZ(1px)] pointer-events-none group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${flipped ? "pointer-events-auto" : ""
-            }`}
+          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(180deg)_translateZ(1px)] pointer-events-none group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${
+            flipped ? "pointer-events-auto" : ""
+          }`}
         >
-          <div>
-            {/* Specialties Heading */}
-            <h4 className="text-[18px] sm:text-[22px] md:text-[25px] font-semibold text-primary">
-              {member.back.specialties}
-            </h4>
+          {member.back.kind === "contact" ? (
+            <div>
+              {/* Specialties Heading */}
+              <h4 className="text-[18px] sm:text-[22px] md:text-[25px] font-semibold text-primary">
+                {member.back.specialties}
+              </h4>
 
-            {/* Credentials */}
-            <p className="text-[14px] sm:text-[18px] md:text-[20px] text-primary font-normal mt-[20px] sm:mt-[30px] md:mt-[40px]">
-              {member.back.credentials}
-            </p>
+              {/* Credentials */}
+              <p className="text-[14px] sm:text-[18px] md:text-[20px] text-primary font-normal mt-[20px] sm:mt-[30px] md:mt-[40px]">
+                {member.back.credentials}
+              </p>
 
-            {/* Email Link */}
-            <Link
-              href={`mailto:${member.back.email}`}
-              className="text-[14px] sm:text-[18px] md:text-[20px] underline text-primary hover:text-secondary font-semibold mt-1 block"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {member.back.email}
-            </Link>
-
-            {/* Divider */}
-            <span className="text-primary text-[20px] mt-[15px] sm:mt-[20px] mb-[20px] sm:mb-[30px] block">
-              —
-            </span>
-
-            {/* Shared Office Info */}
-            <p className="text-[14px] sm:text-[18px] md:text-[20px] font-semibold text-primary">
-              Shared office info
-            </p>
-            <p className="text-[13px] sm:text-[16px] md:text-[20px] text-primary font-normal mt-2 leading-snug">
-              {member.back.office}
-            </p>
-            <p className="text-[13px] sm:text-[16px] md:text-[20px] text-primary font-normal mt-2">
-              Office:{" "}
-              <a
-                href={`tel:${member.back.phone.replace(/[^0-9]/g, "")}`}
-                className="font-semibold text-black hover:text-secondary underline"
+              {/* Email Link */}
+              <Link
+                href={`mailto:${member.back.email}`}
+                className="text-[14px] sm:text-[18px] md:text-[20px] underline text-primary hover:text-secondary font-semibold mt-1 block"
                 onClick={(e) => e.stopPropagation()}
               >
-                {member.back.phone}
-              </a>
-            </p>
-            <p className="text-[13px] sm:text-[16px] md:text-[20px] mt-2 text-primary font-normal">
-              Fax: <span className="font-semibold text-black">{member.back.fax}</span>
-            </p>
-          </div>
+                {member.back.email}
+              </Link>
+
+              {/* Divider */}
+              <span className="text-primary text-[20px] mt-[15px] sm:mt-[20px] mb-[20px] sm:mb-[30px] block">
+                —
+              </span>
+
+              {/* Shared Office Info */}
+              <p className="text-[14px] sm:text-[18px] md:text-[20px] font-semibold text-primary">
+                Shared office info
+              </p>
+              <p className="text-[13px] sm:text-[16px] md:text-[20px] text-primary font-normal mt-2 leading-snug">
+                {member.back.office}
+              </p>
+              <p className="text-[13px] sm:text-[16px] md:text-[20px] text-primary font-normal mt-2">
+                Office:{" "}
+                <Link
+                  href={`tel:${member.back.phone.replace(/[^0-9]/g, "")}`}
+                  className="font-semibold text-black hover:text-secondary underline"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {member.back.phone}
+                </Link>
+              </p>
+              <p className="text-[13px] sm:text-[16px] md:text-[20px] mt-2 text-primary font-normal">
+                Fax: <span className="font-semibold text-black">{member.back.fax}</span>
+              </p>
+            </div>
+          ) : (
+            <div className="h-full overflow-y-auto pr-1 flex flex-col justify-between gap-3">
+              <div className="space-y-3">
+                {member.back.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className="text-[13px] sm:text-[14px] md:text-[15px] text-primary font-normal leading-[1.55]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              <p className="text-[13px] sm:text-[14px] md:text-[15px] text-primary leading-[1.55] pt-2 border-t border-primary/20">
+                <span className="font-semibold">Fun fact:</span>{" "}
+                {member.back.funFact}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -173,7 +261,7 @@ export function MeetTeamSection() {
     <section className="py-[60px] sm:py-[150px]">
       <Container>
         {/* Section Heading & Subtitle */}
-        <div className="max-w-[624px] mx-auto text-center">
+        <div className="max-w-[624px]">
           <h2 className="font-heading md:text-[45px] text-[32px] text-primary mb-[30px]">
             Meet the Team
           </h2>
@@ -185,8 +273,8 @@ export function MeetTeamSection() {
           </p>
         </div>
 
-        {/* Team Card Centered Container */}
-        <div className="mt-[36px] sm:mt-[70px] w-full lg:max-w-[604px] mx-auto">
+        {/* Team Cards Grid with 3D Flip Effect: 1 card per row on tablet and mobile (<1024px), 2 columns on lg (>=1024px) */}
+        <div className="mt-[36px] sm:mt-[70px] grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {teamMembers.map((member) => (
             <TeamCard key={member.id} member={member} />
           ))}
@@ -211,9 +299,7 @@ export function MeetTeamSection() {
               aria-label="Facebook"
               className="text-primary hover:text-secondary transition-colors"
             >
-
               <IoLogoFacebook className="w-[52px] h-[52px]" />
-
             </Link>
             <Link
               href="https://instagram.com"
@@ -223,7 +309,6 @@ export function MeetTeamSection() {
               className="text-primary hover:text-secondary transition-colors"
             >
               <FaSquareInstagram className="w-[48px] h-[48px]" />
-
             </Link>
             <Link
               href="https://tiktok.com"
@@ -240,4 +325,3 @@ export function MeetTeamSection() {
     </section>
   );
 }
-
