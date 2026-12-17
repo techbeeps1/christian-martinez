@@ -105,7 +105,7 @@ function TeamCard({ member }: { member: TeamMember }) {
 
   return (
     <div
-      className="group [perspective:1200px] [-webkit-perspective:1200px] w-full h-[313px] sm:h-[420px] md:h-[452px] outline-none select-none cursor-pointer"
+      className="group relative [perspective:1200px] [-webkit-perspective:1200px] w-full h-[313px] sm:h-[420px] md:h-[452px] outline-none select-none cursor-pointer"
       onClick={() => setFlipped((prev) => !prev)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -117,17 +117,14 @@ function TeamCard({ member }: { member: TeamMember }) {
       role="button"
       aria-label={`${member.name} details card. Hover or click to flip.`}
     >
+      {/* FRONT SIDE */}
       <div
-        className={`relative w-full h-full transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [transform-style:preserve-3d] [-webkit-transform-style:preserve-3d] will-change-transform group-hover:[transform:rotateY(180deg)] ${
-          flipped ? "[transform:rotateY(180deg)]" : ""
+        className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] group-hover:[transform:rotateY(180deg)] pointer-events-auto group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between shadow-sm ${
+          flipped
+            ? "[transform:rotateY(180deg)] pointer-events-none"
+            : "[transform:rotateY(0deg)]"
         }`}
       >
-        {/* FRONT SIDE */}
-        <div
-          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(0deg)_translateZ(1px)] pointer-events-auto group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between relative shadow-sm ${
-            flipped ? "pointer-events-none" : ""
-          }`}
-        >
           {/* Faint Logo Watermark in Bottom-Right */}
           <div className="absolute right-[26px] bottom-[20px] w-[190px] h-[190px] sm:w-[275px] sm:h-[275px] overflow-hidden pointer-events-none">
             <Image
@@ -179,12 +176,14 @@ function TeamCard({ member }: { member: TeamMember }) {
           </div>
         </div>
 
-        {/* BACK SIDE */}
-        <div
-          className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [-moz-backface-visibility:hidden] [transform-style:flat] [-webkit-transform-style:flat] subpixel-antialiased [transform:rotateY(180deg)_translateZ(1px)] pointer-events-none group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${
-            flipped ? "pointer-events-auto" : ""
-          }`}
-        >
+      {/* BACK SIDE */}
+      <div
+        className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] group-hover:[transform:rotateY(0deg)] pointer-events-none group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${
+          flipped
+            ? "[transform:rotateY(0deg)] pointer-events-auto"
+            : "[transform:rotateY(-180deg)]"
+        }`}
+      >
           {member.back.kind === "contact" ? (
             <div>
               {/* Specialties Heading */}
@@ -233,7 +232,7 @@ function TeamCard({ member }: { member: TeamMember }) {
               </p>
             </div>
           ) : (
-            <div className="h-full overflow-y-auto pr-1 flex flex-col justify-between gap-3">
+            <div className="h-full overflow-y-auto md:overflow-visible pr-1 flex flex-col justify-between gap-3">
               <div className="space-y-3">
                 {member.back.paragraphs.map((paragraph, index) => (
                   <p
@@ -250,7 +249,6 @@ function TeamCard({ member }: { member: TeamMember }) {
               </p>
             </div>
           )}
-        </div>
       </div>
     </div>
   );
