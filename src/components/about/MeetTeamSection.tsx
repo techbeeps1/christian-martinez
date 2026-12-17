@@ -119,10 +119,10 @@ function TeamCard({ member }: { member: TeamMember }) {
     >
       {/* FRONT SIDE */}
       <div
-        className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] group-hover:[transform:rotateY(180deg)] pointer-events-auto group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between shadow-sm ${
+        className={`absolute inset-0 w-full h-full overflow-hidden [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-[transform,opacity] duration-[700ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [@media(hover:hover)]:group-hover:[transform:rotateY(180deg)] [@media(hover:hover)]:group-hover:opacity-0 [@media(hover:hover)]:group-hover:z-0 [@media(hover:hover)]:group-hover:pointer-events-none bg-white border border-primary px-[25px] sm:px-[45px] py-[25px] sm:py-[40px] flex flex-col justify-between shadow-sm ${
           flipped
-            ? "[transform:rotateY(180deg)] pointer-events-none"
-            : "[transform:rotateY(0deg)]"
+            ? "[transform:rotateY(180deg)] opacity-0 z-0 pointer-events-none"
+            : "[transform:rotateY(0deg)] opacity-100 z-10 pointer-events-auto"
         }`}
       >
           {/* Faint Logo Watermark in Bottom-Right */}
@@ -178,10 +178,10 @@ function TeamCard({ member }: { member: TeamMember }) {
 
       {/* BACK SIDE */}
       <div
-        className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-transform duration-[800ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] group-hover:[transform:rotateY(0deg)] pointer-events-none group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${
+        className={`absolute inset-0 w-full h-full overflow-hidden [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-[transform,opacity] duration-[700ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)] [@media(hover:hover)]:group-hover:[transform:rotateY(0deg)] [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:z-10 [@media(hover:hover)]:group-hover:pointer-events-auto bg-background border border-primary p-6 sm:p-8 flex flex-col justify-between text-left shadow-sm ${
           flipped
-            ? "[transform:rotateY(0deg)] pointer-events-auto"
-            : "[transform:rotateY(-180deg)]"
+            ? "[transform:rotateY(0deg)] opacity-100 z-10 pointer-events-auto"
+            : "[transform:rotateY(-180deg)] opacity-0 z-0 pointer-events-none"
         }`}
       >
           {member.back.kind === "contact" ? (
