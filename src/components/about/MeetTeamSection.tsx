@@ -38,7 +38,7 @@ const teamMembers: TeamMember[] = [
     id: "christian",
     name: "Christian Martinez Mairena",
     role: "Insurance Agent",
-    image: "/team-img.png",
+    image: "/christian-martinez.jpg",
     isAvatar: false,
     back: {
       kind: "contact",
@@ -291,7 +291,7 @@ export function MeetTeamSection() {
           {/* Social Icons */}
           <div className="flex items-center justify-center gap-[12px]">
             <Link
-              href="https://facebook.com"
+              href="https://www.facebook.com/ChristianMartinezFarmersInsurance"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -300,7 +300,7 @@ export function MeetTeamSection() {
               <IoLogoFacebook className="w-[52px] h-[52px]" />
             </Link>
             <Link
-              href="https://instagram.com"
+              href="https://www.instagram.com/christianmm.insuranceagent"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -309,7 +309,7 @@ export function MeetTeamSection() {
               <FaSquareInstagram className="w-[48px] h-[48px]" />
             </Link>
             <Link
-              href="https://tiktok.com"
+              href="https://www.tiktok.com/@christian.insuranceagent"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TikTok"

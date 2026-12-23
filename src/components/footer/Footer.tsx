@@ -229,7 +229,7 @@ export function Footer() {
                 {/* Social Media Icons */}
                 <div className="mt-[22px] flex items-center gap-[8px]">
                   <Link
-                    href="https://facebook.com"
+                    href="https://www.facebook.com/ChristianMartinezFarmersInsurance"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
@@ -238,7 +238,7 @@ export function Footer() {
                     <IoLogoFacebook className="w-[25px] h-[25px]" />
                   </Link>
                   <Link
-                    href="https://instagram.com"
+                    href="https://www.instagram.com/christianmm.insuranceagent"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -247,7 +247,7 @@ export function Footer() {
                     <FaSquareInstagram className="w-[24px] h-[24px]" />
                   </Link>
                   <Link
-                    href="https://tiktok.com"
+                    href="https://www.tiktok.com/@christian.insuranceagent"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="TikTok"
