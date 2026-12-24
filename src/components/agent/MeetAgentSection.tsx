@@ -82,7 +82,7 @@ export function MeetAgentSection() {
           {/* Right Column: Office Photo - Top on mobile (<992px), Right on desktop (>=992px) */}
           <div className="w-full flex justify-start min-[992px]:justify-end">
             <Image
-              src="/about-img.png"
+              src="/about-img-2.png"
               alt="Christian Martinez Mairena in office"
               width={1466}
               height={898}
